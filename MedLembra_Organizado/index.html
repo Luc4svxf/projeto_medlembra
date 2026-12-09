@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedLembra — Sistema de Apoio Farmacológico</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@700&family=Spline+Sans+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans', sans-serif; background-color: #F9F9FF; color: #191C21; }
+    h1, h2 { font-family: 'Noto Serif', serif; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Cabeçalho -->
+  <header class="bg-white border-b border-[#C2C6D4] px-6 py-5">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-[#004B95] text-white flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">medication</span>
+        </div>
+        <div>
+          <h1 class="text-2xl font-bold text-[#191C21]">MedLembra</h1>
+          <p class="text-sm text-[#424752] font-semibold">Sistema de Apoio Farmacológico • Protótipo Navegável</p>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#C2FFD2] text-[#00391D] text-sm font-bold self-start sm:self-center">
+        <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+        Pronto para Apresentação
+      </span>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-10 flex flex-col gap-10">
+    <section class="bg-white border border-[#C2C6D4] rounded-3xl p-6 sm:p-8 shadow-sm">
+      <h2 class="text-2xl sm:text-3xl font-bold text-[#004B95] mb-3">Visão Geral do Sistema</h2>
+      <p class="text-base sm:text-lg text-[#424752] leading-relaxed">
+        O <strong>MedLembra</strong> conecta dois perfis de usuários: o <strong>App Mobile do Idoso (60+)</strong>, focado em acessibilidade, alto contraste, reconhecimento visual por foto e ação única por tela; e o <strong>Painel Web do Cuidador Familiar</strong>, focado em acompanhamento em tempo real por sistema de semáforo, cadastro de medicamentos e relatórios de adesão médica.
+      </p>
+    </section>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Módulo 1: App do Idoso -->
+      <section class="bg-white border-2 border-[#004B95] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-[#EDEDF5] text-[#004B95] text-xs font-bold uppercase tracking-wider">Interface Mobile</span>
+            <span class="material-symbols-outlined text-3xl text-[#004B95]">smartphone</span>
+          </div>
+          <h2 class="text-2xl font-bold text-[#191C21]">1. App do Idoso (Paciente)</h2>
+          <p class="text-sm text-[#424752]">
+            Projetado com fontes ampliadas, botões grandes para evitar erros motores e fotos reais dos medicamentos.
+          </p>
+
+          <div class="flex flex-col gap-2 pt-2">
+            <a href="mobile/hoje.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[#F2F3FB] hover:bg-[#DEE2F0] transition font-semibold text-[#191C21]">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[#004B95]">today</span>
+                Tela Inicial (Hoje)
+              </span>
+              <span class="material-symbols-outlined text-[#004B95]">arrow_forward</span>
+            </a>
+            <a href="mobile/lembrete.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[#F2F3FB] hover:bg-[#DEE2F0] transition font-semibold text-[#191C21]">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[#984800]">alarm</span>
+                Alarme em Tela Cheia
+              </span>
+              <span class="material-symbols-outlined text-[#004B95]">arrow_forward</span>
+            </a>
+            <a href="mobile/remedios.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[#F2F3FB] hover:bg-[#DEE2F0] transition font-semibold text-[#191C21]">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[#006D3D]">medication</span>
+                Meus Remédios (Caixinha)
+              </span>
+              <span class="material-symbols-outlined text-[#004B95]">arrow_forward</span>
+            </a>
+            <a href="mobile/confirmacao.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[#F2F3FB] hover:bg-[#DEE2F0] transition font-semibold text-[#191C21]">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[#006D3D]">check_circle</span>
+                Confirmação de Dose
+              </span>
+              <span class="material-symbols-outlined text-[#004B95]">arrow_forward</span>
+            </a>
+            <a href="mobile/ajuda.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[#FFDAD6]/60 hover:bg-[#FFDAD6] transition font-semibold text-[#690005]">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[#BA1A1A]">sos</span>
+                Pedir Ajuda (Emergência)
+              </span>
+              <span class="material-symbols-outlined text-[#BA1A1A]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="mobile/hoje.html" class="w-full py-4 px-6 rounded-2xl bg-[#004B95] hover:bg-[#1D63B8] text-white font-bold text-center transition shadow-sm">
+          Iniciar Demonstração Mobile →
+        </a>
+      </section>
+
+      <!-- Módulo 2: Web do Cuidador -->
+      <section class="bg-white border-2 border-[#006D3D] rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-[#C2FFD2] text-[#00391D] text-xs font-bold uppercase tracking-wider">Interface Desktop / Web</span>
+            <span class="material-symbols-outlined text-3xl text-[#006D3D]">desktop_windows</span>
+          </div>
+          <h2 class="text-2xl font-bold text-[#191C21]">2. Painel Web do Cuidador</h2>
+          <p class="text-sm text-[#424752]">
+            Monitoramento remoto de múltiplos idosos com status em semáforo, cadastro de receitas e relatórios clínicos.
+          </p>
+
+          <div class="flex flex-col gap-2 pt-2">
+            <a href="web/painel.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[#F2F3FB] hover:bg-[#DEE2F0] transition font-semibold text-[#191C21]">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[#006D3D]">dashboard</span>
+                Painel de Acompanhamento (Semáforo)
+              </span>
+              <span class="material-symbols-outlined text-[#006D3D]">arrow_forward</span>
+            </a>
+            <a href="web/cadastro.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[#F2F3FB] hover:bg-[#DEE2F0] transition font-semibold text-[#191C21]">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[#004B95]">add_circle</span>
+                Cadastro de Medicamento
+              </span>
+              <span class="material-symbols-outlined text-[#006D3D]">arrow_forward</span>
+            </a>
+            <a href="web/historico.html" class="flex items-center justify-between p-3.5 rounded-xl bg-[#F2F3FB] hover:bg-[#DEE2F0] transition font-semibold text-[#191C21]">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[#004B95]">bar_chart</span>
+                Histórico e Relatórios Médicos
+              </span>
+              <span class="material-symbols-outlined text-[#006D3D]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="web/painel.html" class="w-full py-4 px-6 rounded-2xl bg-[#006D3D] hover:bg-[#00552F] text-white font-bold text-center transition shadow-sm">
+          Iniciar Demonstração Web →
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-[#C2C6D4] bg-white py-4 px-6 text-center text-sm text-[#424752]">
+    MedLembra • Projeto de Apoio Farmacológico • Pronto para execução via VS Code Live Server
+  </footer>
+
+</body>
+</html>

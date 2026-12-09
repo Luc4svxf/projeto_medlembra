@@ -1,0 +1,58 @@
+/* Estilos complementares do MedLembra */
+html {
+  scroll-behavior: smooth;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-check {
+  animation: popIn 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Barra discreta de apresentação (pode ser ocultada ou usada para alternar entre App Idoso e Web Cuidador) */
+.demo-switcher {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(25, 28, 33, 0.88);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 9999px;
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+.demo-switcher a {
+  color: #A9C7FF;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  transition: background 0.15s;
+}
+
+.demo-switcher a:hover {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}

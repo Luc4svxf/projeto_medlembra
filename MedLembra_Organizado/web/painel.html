@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MedLembra Cuidador — Painel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006D3D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C2FFD2',
+        'on-success-container': '#00391D',
+        'warning': '#984800',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBC8',
+        'on-warning-container': '#512300',
+        'light-primary': '#004B95',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D63B8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006D3D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#96F4B4',
+        'light-on-secondary-container': '#00391D',
+        'light-tertiary': '#7B3900',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A04C00',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#191C21',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D9D9E1',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FB',
+        'light-surface-container': '#EDEDF5',
+        'light-surface-container-high': '#E7E8EF',
+        'light-surface-container-highest': '#E1E2EA',
+        'light-on-surface': '#191C21',
+        'light-surface-variant': '#DEE2F0',
+        'light-on-surface-variant': '#424752',
+        'light-outline': '#727783',
+        'light-outline-variant': '#C2C6D4',
+        'light-inverse-surface': '#2E3036',
+        'light-inverse-on-surface': '#EFF0F8',
+        'light-inverse-primary': '#A9C7FF',
+        'dark-primary': '#A9C7FF',
+        'dark-on-primary': '#003063',
+        'dark-primary-container': '#1D63B8',
+        'dark-on-primary-container': '#D4E1FF',
+        'dark-secondary': '#7DDA9C',
+        'dark-on-secondary': '#00391D',
+        'dark-secondary-container': '#007240',
+        'dark-on-secondary-container': '#96F4B5',
+        'dark-tertiary': '#FFB689',
+        'dark-on-tertiary': '#512300',
+        'dark-tertiary-container': '#A04C00',
+        'dark-on-tertiary-container': '#FFDAC5',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111319',
+        'dark-on-background': '#E1E2EA',
+        'dark-surface': '#111319',
+        'dark-surface-dim': '#111319',
+        'dark-surface-bright': '#37393F',
+        'dark-surface-container-lowest': '#0C0E13',
+        'dark-surface-container-low': '#191C21',
+        'dark-surface-container': '#1D2025',
+        'dark-surface-container-high': '#272A30',
+        'dark-surface-container-highest': '#32353B',
+        'dark-on-surface': '#E1E2EA',
+        'dark-surface-variant': '#424752',
+        'dark-on-surface-variant': '#C2C6D4',
+        'dark-outline': '#8C919D',
+        'dark-outline-variant': '#424752',
+        'dark-inverse-surface': '#E1E2EA',
+        'dark-inverse-on-surface': '#2E3036',
+        'dark-inverse-primary': '#125DB2',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['20px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'confirm-check': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'confirm-check': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'confirm-check': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Noto+Serif:wght@700&amp;family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <!-- Atalho rápido para apresentação em sala de aula -->
+  <div class="demo-switcher" title="Atalhos de apresentação">
+    <span>Modo:</span>
+    <a href="../index.html">Início</a>
+    <a href="../mobile/hoje.html">App Idoso</a>
+    <a href="../mobile/lembrete.html">Alarme</a>
+    <a href="../web/painel.html">Web Cuidador</a>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Menu lateral simples (Shell compartilhado) -->
+    <aside class="w-full lg:w-72 shrink-0 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant lg:min-h-[1024px] flex flex-col justify-between p-gutter-lg gap-gutter-lg" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">medication</span>
+          </div>
+          <div>
+            <p class="font-display text-title-md text-light-on-surface" data-design-text-token="title-md">MedLembra</p>
+            <p class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Cuidador</p>
+          </div>
+        </div>
+
+        <nav aria-label="Menu do cuidador">
+          <ul class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+            <li>
+              <a href="painel.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md">
+                <span class="material-symbols-outlined shrink-0" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">dashboard</span>
+                <span data-design-text-token="label-md">Painel</span>
+              </a>
+            </li>
+            <li>
+              <a href="cadastro.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+                <span class="material-symbols-outlined shrink-0" aria-hidden="true">add_circle</span>
+                <span data-design-text-token="label-md">Cadastrar remédio</span>
+              </a>
+            </li>
+            <li>
+              <a href="historico.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">
+                <span class="material-symbols-outlined shrink-0" aria-hidden="true">bar_chart</span>
+                <span data-design-text-token="label-md">Histórico e relatórios</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDm0a1MfhNZeHHZ1fDwSGCuKtky_L1rIGETd2hY88HH5SnC5wwkptW2UXebNnwvKRk64z5rlp7z_9EBZpv-KDRFatAt1m_cr1DdTtb_vpo153G5p5Fo70mFDNt_XUPtibtjnfk8Bq7pxnCy8enud_KIM3zZHCydslSHq8Wqq1qutDkzNx7C667d1cjI1BmdRkXaMyUIMQYdcR4eNASpbFWu4ehB9Ut3H9pt0xUu2utVepOnnXBKyoU3rVJsaaYduQ" alt="Maria, cuidadora" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0">
+        <div class="min-w-0">
+          <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Maria Silva</p>
+          <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Cuidadora familiar</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-6xl flex flex-col gap-gutter-xl">
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-display text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Painel de acompanhamento</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Status em tempo real das doses de hoje</p>
+        </div>
+        <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant self-start">
+          <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">schedule</span>
+          <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">Hoje · 12:25</span>
+        </div>
+      </header>
+
+      <!-- Semáforo por Idoso -->
+      <section aria-labelledby="semaforo-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="semaforo-heading" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Semáforo por idoso</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Verde: Em dia -->
+          <article class="bg-light-surface-container-lowest border-2 border-success rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <!-- COMPONENT: badge-success -->
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Em dia</span>
+                </span>
+                <span class="font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">1/1 manhã</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2vNAdXzO9VDBGcraNoQ3g158tQXMy0y9JHwZz0VNuB_bR-oSvsl2wC6Y75k-tL3n3uuFFt9bw-v-FZOLjAAKT140goLKVbTWhKUahq6ifyXjvlbT6LpKODALqyjaXlXQxRBL_7FGIqFA7qFal4EahzGncb7kvHFJA2kJQZv2QTDFzKrBbKJ-SjUNP1PCOCdN7VWblDdUJW8xpX5wQZqehAxH_7at-JQBzHqobaJcXUe0rwnzRkaCxVJOecw" alt="Dona Helena" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Dona Helena</h3>
+                  <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">72 anos · Mãe</p>
+                </div>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Losartana 50mg tomada às 08:00. Próxima dose às 14:00.</p>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-end">
+              <a href="historico.html" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Ver histórico →</a>
+            </div>
+          </article>
+
+          <!-- Amarelo: Atrasado -->
+          <article class="bg-light-surface-container-lowest border-2 border-warning rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <!-- COMPONENT: badge-warning -->
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">schedule</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Atrasado</span>
+                </span>
+                <span class="font-mono text-mono-md text-warning tabular-nums" data-design-text-token="mono-md">+25 min</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvRiZfZYyT_9e15qLGDPoqbJ6Ox4Z3M0kUiXWfo5pN-nh6U_3yo73xFHPpFr9MP2wrhHLae-_HzCCUxxPtd8xcGoaM5BzRT1qycqdQ8cCK_uHbLroQ8GybSp9OXbnC_NQDdlMhyYgFfFMgk84W87jbbWshr5h7WAU8WzuOxXnmSwWH3d0oRpSXpQTNjkEZiqkeDGp0D2y1Wb4i17AqAX9yRobpkomXmKGFnoI-g1jJXUJ1s1Y4lGw6tu-V" alt="Seu Antônio" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Seu Antônio</h3>
+                  <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">76 anos · Pai</p>
+                </div>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Metformina 850mg das 12:00 ainda não confirmada (+25 min).</p>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-end">
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-DEFAULT bg-warning text-on-warning font-label text-label-md" data-design-text-token="label-md">Reenviar alerta</button>
+            </div>
+          </article>
+
+          <!-- Vermelho: Perdeu dose -->
+          <article class="bg-light-surface-container-lowest border-2 border-light-error rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <!-- COMPONENT: badge-error -->
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">error</span>
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Perdeu dose</span>
+                </span>
+                <span class="font-mono text-mono-md text-light-error tabular-nums" data-design-text-token="mono-md">Alerta ativo</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-12 h-12 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center font-headline text-title-md shrink-0">DL</div>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Dona Lourdes</h3>
+                  <p class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">81 anos · Tia</p>
+                </div>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Atenolol 25mg das 08:00 sem confirmação após 30 minutos.</p>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-end">
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-light-error text-light-on-error font-label text-label-md" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+                Ligar agora
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Linha do tempo das doses de hoje -->
+      <section aria-labelledby="timeline-heading" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="timeline-heading" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Linha do tempo das doses de hoje</h2>
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">4 registros</span>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant">
+          <div class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums w-14 shrink-0" data-design-text-token="mono-md">08:00</span>
+              <div>
+                <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Losartana 50mg — Dona Helena</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Confirmado pela paciente às 08:03</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md self-start sm:self-center" data-design-text-token="label-md">Tomado</span>
+          </div>
+
+          <div class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-mono text-mono-md text-light-error tabular-nums w-14 shrink-0" data-design-text-token="mono-md">08:00</span>
+              <div>
+                <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Atenolol 25mg — Dona Lourdes</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sem confirmação · Alerta escalado para cuidador</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md self-start sm:self-center" data-design-text-token="label-md">Perdeu dose</span>
+          </div>
+
+          <div class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-mono text-mono-md text-warning tabular-nums w-14 shrink-0" data-design-text-token="mono-md">12:00</span>
+              <div>
+                <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Metformina 850mg — Seu Antônio</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Aguardando confirmação há 25 minutos</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md self-start sm:self-center" data-design-text-token="label-md">Atrasado</span>
+          </div>
+
+          <div class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums w-14 shrink-0" data-design-text-token="mono-md">14:00</span>
+              <div>
+                <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Metformina 850mg — Dona Helena</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Agendado para após o almoço</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md self-start sm:self-center" data-design-text-token="label-md">Agendado</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <script src="../js/app.js"></script>
+</body></html>
